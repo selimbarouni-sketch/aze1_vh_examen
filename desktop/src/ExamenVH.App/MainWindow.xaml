@@ -12,6 +12,9 @@
         <local:NullToVisibilityConverter x:Key="Vis" />
         <local:NullToVisibilityConverter x:Key="VisInv" Inverse="True" />
         <DataTemplate DataType="{x:Type vm:AccueilViewModel}"><v:AccueilView /></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:AujourdHuiViewModel}"><v:AujourdHuiView /></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:EpreuvesEnDirectViewModel}"><v:EpreuvesEnDirectView /></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:PochettesExamenViewModel}"><v:PochettesExamenView /></DataTemplate>
         <DataTemplate DataType="{x:Type vm:EtablissementViewModel}"><v:EtablissementView /></DataTemplate>
         <DataTemplate DataType="{x:Type vm:SauvegardesViewModel}"><v:SauvegardesView /></DataTemplate>
         <DataTemplate DataType="{x:Type vm:VersionsViewModel}"><v:VersionsView /></DataTemplate>
@@ -81,16 +84,60 @@
         <Border DockPanel.Dock="Left" Width="230" Background="{DynamicResource FondMenu}" BorderBrush="{DynamicResource Acier}" BorderThickness="0,0,1,0">
             <DockPanel>
                 <TextBlock DockPanel.Dock="Bottom" Text="{Binding Version}" Margin="20,12" Foreground="{DynamicResource TexteDiscret}" />
-                <ListBox VirtualizingPanel.IsVirtualizing="False" ScrollViewer.VerticalScrollBarVisibility="Auto" ItemsSource="{Binding Pages}" SelectedItem="{Binding PageCourante}" BorderThickness="0" Background="Transparent" Margin="8,12" AutomationProperties.Name="Menu">
-                    <ListBox.ItemTemplate>
-                        <DataTemplate>
-                            <StackPanel Orientation="Horizontal" Margin="6,5">
-                                <TextBlock Text="{Binding Icone}" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="16" Width="28" VerticalAlignment="Center" />
-                                <TextBlock Text="{Binding Titre}" FontSize="14" VerticalAlignment="Center" />
-                            </StackPanel>
-                        </DataTemplate>
-                    </ListBox.ItemTemplate>
-                </ListBox>
+                <StackPanel Margin="8,12">
+                    <Button Command="{Binding BasculerModeSimplifieCommand}" Padding="10,8" Margin="2,0,2,10"
+                            Background="#F8FAFC" BorderBrush="#CBD5E1"
+                            Foreground="#334155" Cursor="Hand">
+                        <TextBlock FontSize="12" FontWeight="SemiBold">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Text" Value="☷  Masquer Pilotage &amp; Préparation" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding ModeSimplifie}" Value="True">
+                                            <Setter Property="Text" Value="☷  Afficher Pilotage &amp; Préparation" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                    </Button>
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <ItemsControl ItemsSource="{Binding MenuGroups}" AutomationProperties.Name="Menu">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Expander IsExpanded="True" Margin="0,2,0,5" Background="Transparent">
+                                        <Expander.Header>
+                                            <StackPanel Orientation="Horizontal" Margin="5,7">
+                                                <TextBlock Text="{Binding Icone}" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets"
+                                                           FontSize="16" Width="27" VerticalAlignment="Center" />
+                                                <TextBlock Text="{Binding Titre}" FontSize="13" FontWeight="SemiBold"
+                                                           VerticalAlignment="Center" />
+                                            </StackPanel>
+                                        </Expander.Header>
+                                        <ItemsControl ItemsSource="{Binding Elements}">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Button Command="{Binding DataContext.SelectionnerPageCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                            CommandParameter="{Binding Page}" IsEnabled="{Binding Disponible}"
+                                                            HorizontalContentAlignment="Left" Padding="8,7" Margin="5,1,2,1"
+                                                            Background="Transparent" BorderThickness="0" Cursor="Hand"
+                                                            ToolTip="{Binding Titre}" AutomationProperties.Name="{Binding Titre}">
+                                                        <StackPanel Orientation="Horizontal">
+                                                            <TextBlock Text="{Binding Icone}" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets"
+                                                                       FontSize="14" Width="25" VerticalAlignment="Center" />
+                                                            <TextBlock Text="{Binding Titre}" FontSize="12" TextWrapping="Wrap"
+                                                                       VerticalAlignment="Center" />
+                                                        </StackPanel>
+                                                    </Button>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </Expander>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                </StackPanel>
             </DockPanel>
         </Border>
 

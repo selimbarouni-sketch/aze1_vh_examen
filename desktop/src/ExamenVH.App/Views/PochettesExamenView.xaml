@@ -1,0 +1,25 @@
+<UserControl x:Class="ExamenVH.App.Views.PochettesExamenView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="clr-namespace:ExamenVH.App.Controls">
+    <StackPanel>
+        <TextBlock Text="Pochettes d’examen" Style="{StaticResource TitrePage}" />
+        <TextBlock Text="Préparer les pochettes sujets et copies à partir des épreuves, des salles et des affectations de la session active." Style="{StaticResource SousTitre}" />
+        <c:BandeauMessage />
+        <Border Style="{StaticResource Carte}">
+            <StackPanel>
+                <TextBlock Text="Contenu des pochettes matières" Style="{StaticResource TitreCarte}" />
+                <TextBlock Text="Consignes ou informations complémentaires à faire figurer dans les pochettes. Le texte est enregistré automatiquement dans les paramètres de la session." TextWrapping="Wrap" Foreground="{StaticResource TexteDiscret}" Margin="0,0,0,10" />
+                <TextBox Text="{Binding TextePochettesMatieres, UpdateSourceTrigger=LostFocus}" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="100" AutomationProperties.Name="Contenu des pochettes matières" />
+            </StackPanel>
+        </Border>
+        <Border Style="{StaticResource Carte}">
+            <StackPanel>
+                <TextBlock Text="Génération du document" Style="{StaticResource TitreCarte}" />
+                <TextBlock Text="Le document PDF est construit à partir des données de la session active. Vérifiez les épreuves et les répartitions avant la génération." TextWrapping="Wrap" Margin="0,0,0,12" />
+                <Button Content="Générer les pochettes d’examen (PDF)" Style="{StaticResource BoutonPrincipal}" Command="{Binding GenererCommand}" HorizontalAlignment="Left" />
+                <Button Content="Ouvrir le dernier document" Style="{StaticResource Bouton}" Command="{Binding OuvrirDocumentCommand}" HorizontalAlignment="Left" Margin="0,10,0,0" Visibility="{Binding DernierDocument, Converter={StaticResource Vis}}" />
+            </StackPanel>
+        </Border>
+    </StackPanel>
+</UserControl>

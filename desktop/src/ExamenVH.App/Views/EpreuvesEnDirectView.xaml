@@ -1,0 +1,27 @@
+<UserControl x:Class="ExamenVH.App.Views.EpreuvesEnDirectView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <StackPanel>
+        <TextBlock Text="Vue des épreuves en direct" Style="{StaticResource TitrePage}" />
+        <TextBlock Text="{Binding Horodatage}" Style="{StaticResource SousTitre}" />
+        <WrapPanel Margin="0,0,0,12">
+            <Border Style="{StaticResource Carte}" MinWidth="125"><StackPanel><TextBlock Text="En cours" /><TextBlock Text="{Binding EnCours}" FontSize="26" FontWeight="Bold" /></StackPanel></Border>
+            <Border Style="{StaticResource Carte}" MinWidth="125"><StackPanel><TextBlock Text="À venir" /><TextBlock Text="{Binding AVenir}" FontSize="26" FontWeight="Bold" /></StackPanel></Border>
+            <Border Style="{StaticResource Carte}" MinWidth="125"><StackPanel><TextBlock Text="Terminées" /><TextBlock Text="{Binding Terminees}" FontSize="26" FontWeight="Bold" /></StackPanel></Border>
+            <Border Style="{StaticResource Carte}" MinWidth="145"><StackPanel><TextBlock Text="À compléter" /><TextBlock Text="{Binding ACompleter}" FontSize="26" FontWeight="Bold" /></StackPanel></Border>
+        </WrapPanel>
+        <TextBlock Text="Suivi par épreuve et par salle" Style="{StaticResource TitreCarte}" />
+        <DataGrid ItemsSource="{Binding Epreuves}" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False"
+                  HeadersVisibility="Column" GridLinesVisibility="Horizontal" MinHeight="220" AutomationProperties.Name="Suivi en direct des épreuves">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Horaire" Binding="{Binding Horaire}" Width="110" />
+                <DataGridTextColumn Header="Épreuve" Binding="{Binding Epreuve}" Width="*" />
+                <DataGridTextColumn Header="Salle / poste" Binding="{Binding Salle}" Width="120" />
+                <DataGridTextColumn Header="Surveillants affectés" Binding="{Binding Surveillants}" Width="2*" />
+                <DataGridTextColumn Header="Postes" Binding="{Binding Couverture}" Width="130" />
+                <DataGridTextColumn Header="État" Binding="{Binding Etat}" Width="120" />
+            </DataGrid.Columns>
+        </DataGrid>
+        <TextBlock Text="Cette vue suit les horaires et les affectations enregistrées. Elle ne constitue pas un pointage de présence en temps réel." TextWrapping="Wrap" Foreground="{StaticResource TexteDiscret}" Margin="0,12,0,0" />
+    </StackPanel>
+</UserControl>
