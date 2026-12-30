@@ -1,0 +1,26 @@
+<UserControl x:Class="ExamenVH.App.Views.AujourdHuiView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <StackPanel>
+        <TextBlock Text="Aujourd’hui" Style="{StaticResource TitrePage}" />
+        <TextBlock Text="{Binding DateAffichee}" Style="{StaticResource SousTitre}" />
+        <WrapPanel Margin="0,0,0,12">
+            <Border Style="{StaticResource Carte}" MinWidth="150"><StackPanel><TextBlock Text="Épreuves" /><TextBlock Text="{Binding NombreEpreuves}" FontSize="26" FontWeight="Bold" /></StackPanel></Border>
+            <Border Style="{StaticResource Carte}" MinWidth="150"><StackPanel><TextBlock Text="Salles mobilisées" /><TextBlock Text="{Binding NombreSalles}" FontSize="26" FontWeight="Bold" /></StackPanel></Border>
+            <Border Style="{StaticResource Carte}" MinWidth="170"><StackPanel><TextBlock Text="Salles à compléter" /><TextBlock Text="{Binding PostesACompleter}" FontSize="26" FontWeight="Bold" /></StackPanel></Border>
+        </WrapPanel>
+        <TextBlock Text="Programme de la journée" Style="{StaticResource TitreCarte}" />
+        <DataGrid ItemsSource="{Binding Epreuves}" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False"
+                  HeadersVisibility="Column" GridLinesVisibility="Horizontal" MinHeight="180" AutomationProperties.Name="Épreuves du jour">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Horaire" Binding="{Binding Horaire}" Width="110" />
+                <DataGridTextColumn Header="Épreuve" Binding="{Binding Epreuve}" Width="*" />
+                <DataGridTextColumn Header="Salle" Binding="{Binding Salle}" Width="120" />
+                <DataGridTextColumn Header="Surveillants" Binding="{Binding Surveillants}" Width="2*" />
+                <DataGridTextColumn Header="Couverture" Binding="{Binding Couverture}" Width="130" />
+                <DataGridTextColumn Header="État" Binding="{Binding Etat}" Width="120" />
+            </DataGrid.Columns>
+        </DataGrid>
+        <TextBlock Text="La couverture indique les surveillants déjà affectés par rapport aux postes requis. Les données sont celles de la session active." TextWrapping="Wrap" Foreground="{StaticResource TexteDiscret}" Margin="0,12,0,0" />
+    </StackPanel>
+</UserControl>
