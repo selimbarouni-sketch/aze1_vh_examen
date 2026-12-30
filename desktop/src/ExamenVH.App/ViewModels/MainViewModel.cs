@@ -42,8 +42,8 @@ public partial class MainViewModel : ObservableObject
             MenuGroups.Add(new("Vue d’ensemble", "", [
                 Item<AccueilViewModel>("Accueil"),
                 Item<TableauDeBordViewModel>("Tableau de bord"),
-                Indisponible("Aujourd’hui", ""),
-                Indisponible("Vue des épreuves en direct", ""),
+                Item<AujourdHuiViewModel>("Aujourd’hui"),
+                Item<EpreuvesEnDirectViewModel>("Vue des épreuves en direct"),
                 Item<EpreuvesViewModel>("Agenda des examens"),
                 Item<SessionsViewModel>("Sessions d’examen"),
                 Item<PublicationViewModel>("Contrôle & publication"),
@@ -78,14 +78,14 @@ public partial class MainViewModel : ObservableObject
         else
         {
             MenuGroups.Add(new("Suivi de session", "", [
-                Indisponible("Vue des épreuves en direct", "")
+                Item<EpreuvesEnDirectViewModel>("Vue des épreuves en direct")
             ]));
         }
 
         MenuGroups.Add(new("Documents", "", [
             Item<ConvocationsElevesViewModel>("Convocations élèves"),
             Item<ConvocationsEnseignantsViewModel>("Convocations surveillants & jurys"),
-            Indisponible("Pochettes d’examen", ""),
+            Item<PochettesExamenViewModel>("Pochettes d’examen"),
             Item<SecretariatViewModel>("Documents du secrétariat")
         ]));
         MenuGroups.Add(new("Suivi & résultats", "", [
@@ -130,6 +130,9 @@ public partial class MainViewModel : ObservableObject
         [
             accueil,
             new TableauDeBordViewModel(this),
+            new AujourdHuiViewModel(),
+            new EpreuvesEnDirectViewModel(),
+            new PochettesExamenViewModel(),
             new GuideViewModel(this),
             new EtablissementViewModel(this),
             new SessionsViewModel(this),
