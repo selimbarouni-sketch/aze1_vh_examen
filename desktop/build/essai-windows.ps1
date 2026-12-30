@@ -220,14 +220,14 @@ if (Get-ChildItem "$racineExamen\Sauvegardes" -Filter '*Ouverture.db') { Ok "Sau
 
 # 3. Parcours des écrans via les boutons du menu regroupé
 $menuList = Trouver $fenetre 'Menu'
-$noms = @('accueil','tableau-de-bord','guide','etablissement','sessions','eleves','enseignants','salles','amenagements','specialites','epreuves','repartition','surveillances','grilles','profs','oraux','moteur-oraux','ancien-oraux','convocations-eleves','convocations-enseignants','secretariat','publication','incidents','resultats','apparence','import','reprise','sauvegardes','en-ligne','versions','journal','mises-a-jour','aujourdhui','epreuves-direct','pochettes')
+$noms = @('tableau-de-bord','aujourdhui','epreuves-direct','epreuves','sessions','publication','versions','etablissement','import','eleves','enseignants','salles','amenagements','specialites','repartition','surveillances','profs','oraux','convocations-eleves','convocations-enseignants','pochettes','secretariat','incidents','resultats','guide','apparence','sauvegardes','en-ligne','journal','mises-a-jour')
 $libellesMenu = @{
     'accueil'='Accueil'; 'tableau-de-bord'='Tableau de bord'; 'guide'='Guide pas à pas'
     'etablissement'='Établissement & documents'; 'sessions'='Sessions d''examen'; 'eleves'='Élèves'
     'enseignants'='Enseignants'; 'salles'='Salles'; 'amenagements'='Aménagements'
-    'specialites'='Spécialités de Terminale'; 'epreuves'='Épreuves et horaires'
+    'specialites'='Spécialités de Terminale'; 'epreuves'='Agenda des examens'
     'repartition'='Répartition dans les salles'; 'surveillances'='Générer les surveillances'
-    'grilles'='Grilles de surveillance'; 'profs'='Vue par enseignant'
+    'grilles'='Vue par salle'; 'profs'='Vue par enseignant'
     'oraux'='Oraux : stage, EAF, DNB'; 'moteur-oraux'='Moteur de génération des oraux'
     'ancien-oraux'='Archives des oraux'; 'convocations-eleves'='Convocations élèves'
     'convocations-enseignants'='Convocations surveillants & jurys'; 'secretariat'='Documents du secrétariat'
@@ -235,7 +235,7 @@ $libellesMenu = @{
     'resultats'='Import des notes'; 'apparence'='Apparence'
     'import'='Importer élèves & professeurs'; 'reprise'='Reprise / restauration de session'
     'sauvegardes'='Sauvegardes'; 'en-ligne'='Synchronisation en ligne'
-    'versions'='Versions'; 'journal'='Journal'; 'mises-a-jour'='Mises à jour'
+    'versions'='Versions & journal'; 'journal'='Journal détaillé'; 'mises-a-jour'='Mises à jour'
     'aujourdhui'='Aujourd''hui'; 'epreuves-direct'='Vue des épreuves en direct'
     'pochettes'='Pochettes d''examen'
 }
