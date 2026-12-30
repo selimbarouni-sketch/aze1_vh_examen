@@ -1,5 +1,6 @@
 using System.Collections.ObjectModel;
 using ExamenVH.Core.Domain;
+using System.Windows.Threading;
 
 namespace ExamenVH.App.ViewModels;
 
@@ -86,6 +87,16 @@ public sealed class AujourdHuiViewModel : PageViewModel
 
 public sealed class EpreuvesEnDirectViewModel : PageViewModel
 {
+    private readonly DispatcherTimer _actualisation = new() { Interval = TimeSpan.FromSeconds(30) };
+
+    public EpreuvesEnDirectViewModel()
+    {
+        _actualisation.Tick += (_, _) =>
+        {
+            if (MainViewModel.Courant?.PageCourante == this) Refresh();
+        };
+        _actualisation.Start();
+    }
     public override string Titre => "Vue des épreuves en direct";
     public override string Icone => "\uE916";
     public ObservableCollection<LigneSuiviEpreuve> Epreuves { get; } = [];
