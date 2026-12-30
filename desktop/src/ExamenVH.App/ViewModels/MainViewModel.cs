@@ -40,6 +40,7 @@ public partial class MainViewModel : ObservableObject
         if (!ModeSimplifie)
         {
             MenuGroups.Add(new("Vue d’ensemble", "", [
+                Item<AccueilViewModel>("Accueil"),
                 Item<TableauDeBordViewModel>("Tableau de bord"),
                 Indisponible("Aujourd’hui", ""),
                 Indisponible("Vue des épreuves en direct", ""),
@@ -64,7 +65,14 @@ public partial class MainViewModel : ObservableObject
                 Item<SurveillancesViewModel>("Générer les surveillances"),
                 Item<SurveillancesViewModel>("Vue par salle"),
                 Item<PlanningProfsViewModel>("Vue par enseignant"),
-                Item<OrauxViewModel>("Oraux : stage, EAF, DNB")
+                Item<OrauxViewModel>("Oraux : stage, EAF, DNB"),
+                Item<MoteurOrauxViewModel>("Moteur de génération des oraux"),
+                Item<AncienOrauxViewModel>("Archives des oraux"),
+                Item<GrillesViewModel>("Grilles de surveillance")
+            ]));
+            MenuGroups.Add(new("Outils avancés", "", [
+                Item<RepriseViewModel>("Reprise / restauration de session"),
+                Item<ApparenceViewModel>("Personnalisation de l’application")
             ]));
         }
         else
