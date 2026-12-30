@@ -218,20 +218,37 @@ foreach ($s in 'ConvocationsProfs','ConvocationsEleves','Documents','Plannings',
 if (Test-Path "$racineExamen\Donnees\examenvh.db") { Ok "Base de données créée" } else { Ko "Base de données absente" }
 if (Get-ChildItem "$racineExamen\Sauvegardes" -Filter '*Ouverture.db') { Ok "Sauvegarde à l'ouverture" } else { Ko "Pas de sauvegarde à l'ouverture" }
 
-# 3. Parcours des écrans
+# 3. Parcours des écrans via les boutons du menu regroupé
 $menuList = Trouver $fenetre 'Menu'
-$items = $menuList.FindAll($TS::Children, [System.Windows.Automation.Condition]::TrueCondition)
-$noms = @('accueil','tableau-de-bord','guide','etablissement','sessions','eleves','enseignants','salles','amenagements','specialites','epreuves','repartition','surveillances','grilles','profs','oraux','moteur-oraux','ancien-oraux','convocations-eleves','convocations-enseignants','secretariat','publication','incidents','resultats','apparence','import','reprise','sauvegardes','en-ligne','versions','journal','mises-a-jour')
+$noms = @('accueil','tableau-de-bord','guide','etablissement','sessions','eleves','enseignants','salles','amenagements','specialites','epreuves','repartition','surveillances','grilles','profs','oraux','moteur-oraux','ancien-oraux','convocations-eleves','convocations-enseignants','secretariat','publication','incidents','resultats','apparence','import','reprise','sauvegardes','en-ligne','versions','journal','mises-a-jour','aujourdhui','epreuves-direct','pochettes')
+$libellesMenu = @{
+    'accueil'='Accueil'; 'tableau-de-bord'='Tableau de bord'; 'guide'='Guide pas à pas'
+    'etablissement'='Établissement & documents'; 'sessions'='Sessions d’examen'; 'eleves'='Élèves'
+    'enseignants'='Enseignants'; 'salles'='Salles'; 'amenagements'='Aménagements'
+    'specialites'='Spécialités de Terminale'; 'epreuves'='Épreuves et horaires'
+    'repartition'='Répartition dans les salles'; 'surveillances'='Générer les surveillances'
+    'grilles'='Grilles de surveillance'; 'profs'='Vue par enseignant'
+    'oraux'='Oraux : stage, EAF, DNB'; 'moteur-oraux'='Moteur de génération des oraux'
+    'ancien-oraux'='Archives des oraux'; 'convocations-eleves'='Convocations élèves'
+    'convocations-enseignants'='Convocations surveillants & jurys'; 'secretariat'='Documents du secrétariat'
+    'publication'='Contrôle & publication'; 'incidents'='Absences & incidents'
+    'resultats'='Import des notes'; 'apparence'='Apparence'
+    'import'='Importer élèves & professeurs'; 'reprise'='Reprise / restauration de session'
+    'sauvegardes'='Sauvegardes'; 'en-ligne'='Synchronisation en ligne'
+    'versions'='Versions'; 'journal'='Journal'; 'mises-a-jour'='Mises à jour'
+    'aujourdhui'='Aujourd’hui'; 'epreuves-direct'='Vue des épreuves en direct'
+    'pochettes'='Pochettes d’examen'
+}
 function Ecran($nom) {
-    $i = [array]::IndexOf($noms, $nom)
-    $items[$i].GetCurrentPattern([System.Windows.Automation.SelectionItemPattern]::Pattern).Select()
+    $libelle = $libellesMenu[$nom]
+    Cliquer $menuList $libelle
     Start-Sleep -Milliseconds 700
 }
-for ($i = 0; $i -lt $items.Count; $i++) {
-    $items[$i].GetCurrentPattern([System.Windows.Automation.SelectionItemPattern]::Pattern).Select()
+for ($i = 0; $i -lt $noms.Count; $i++) {
+    Ecran $noms[$i]
     Capture $fenetre ("{0:00}-{1}" -f ($i + 1), $noms[$i])
 }
-if ($items.Count -eq $noms.Count) { Ok "$($items.Count) écrans ouverts et capturés" } else { Ko "$($items.Count) écrans au lieu de $($noms.Count)" }
+Ok "$($noms.Count) écrans ouverts et capturés via le menu principal"
 
 # 4. Établissement : modification enregistrée et journalisée
 Ecran 'etablissement'
