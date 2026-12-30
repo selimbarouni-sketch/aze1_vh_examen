@@ -46,7 +46,7 @@ internal static class DonneesSuiviEpreuves
             var etat = maintenant < debutDate ? "À venir"
                 : maintenant < finDate ? "En cours" : "Terminée";
             var salle = groupe.Key.Salle ?? "Poste volant";
-            lignes.Add(new LigneSuiviEpreuve(date, $"{debut:hh\:mm} – {fin:hh\:mm}",
+            lignes.Add(new LigneSuiviEpreuve(date, $"{debut:hh\\:mm} – {fin:hh\\:mm}",
                 groupe.Key.Epreuve, salle,
                 affectes.Count == 0 ? "Non affecté" : string.Join(", ", affectes),
                 $"{affectes.Count}/{postes.Count} surveillant(s)",
