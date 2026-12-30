@@ -35,20 +35,19 @@ public partial class MainViewModel : ObservableObject
             var page = Pages.OfType<T>().FirstOrDefault();
             return new MenuEntry(titre, icone ?? page?.Icone ?? "", page);
         }
-        MenuEntry Indisponible(string titre, string icone) => new(titre, icone, null);
 
+        // Même arborescence que la barre latérale web. Les écrans techniques
+        // propres au poste Windows restent regroupés dans « Aide & compte ».
         if (!ModeSimplifie)
         {
             MenuGroups.Add(new("Vue d’ensemble", "", [
-                Item<AccueilViewModel>("Accueil"),
                 Item<TableauDeBordViewModel>("Tableau de bord"),
                 Item<AujourdHuiViewModel>("Aujourd’hui"),
                 Item<EpreuvesEnDirectViewModel>("Vue des épreuves en direct"),
                 Item<EpreuvesViewModel>("Agenda des examens"),
                 Item<SessionsViewModel>("Sessions d’examen"),
                 Item<PublicationViewModel>("Contrôle & publication"),
-                Item<VersionsViewModel>("Versions"),
-                Item<JournalViewModel>("Journal")
+                Item<VersionsViewModel>("Versions & journal")
             ]));
             MenuGroups.Add(new("Préparer", "", [
                 Item<EtablissementViewModel>("Établissement & documents"),
@@ -65,14 +64,7 @@ public partial class MainViewModel : ObservableObject
                 Item<SurveillancesViewModel>("Générer les surveillances"),
                 Item<SurveillancesViewModel>("Vue par salle"),
                 Item<PlanningProfsViewModel>("Vue par enseignant"),
-                Item<OrauxViewModel>("Oraux : stage, EAF, DNB"),
-                Item<MoteurOrauxViewModel>("Moteur de génération des oraux"),
-                Item<AncienOrauxViewModel>("Archives des oraux"),
-                Item<GrillesViewModel>("Grilles de surveillance")
-            ]));
-            MenuGroups.Add(new("Outils avancés", "", [
-                Item<RepriseViewModel>("Reprise / restauration de session"),
-                Item<ApparenceViewModel>("Personnalisation de l’application")
+                Item<OrauxViewModel>("Oraux : stage, EAF, DNB")
             ]));
         }
         else
@@ -88,6 +80,7 @@ public partial class MainViewModel : ObservableObject
             Item<PochettesExamenViewModel>("Pochettes d’examen"),
             Item<SecretariatViewModel>("Documents du secrétariat")
         ]));
+
         MenuGroups.Add(new("Suivi & résultats", "", [
             Item<IncidentsViewModel>("Absences & incidents"),
             Item<ResultatsViewModel>("Import des notes"),
@@ -96,14 +89,17 @@ public partial class MainViewModel : ObservableObject
             Item<ResultatsViewModel>("Graphiques"),
             Item<ResultatsViewModel>("Simulation DNB")
         ]));
+
         MenuGroups.Add(new("Aide & compte", "", [
             Item<GuideViewModel>("Guide pas à pas"),
             Item<ApparenceViewModel>("Apparence"),
             Item<SauvegardesViewModel>("Sauvegardes"),
             Item<SynchroEnLigneViewModel>("Synchronisation en ligne"),
+            Item<JournalViewModel>("Journal détaillé"),
             Item<MisesAJourViewModel>("Mises à jour")
         ]));
     }
+
     public MisesAJourViewModel MisesAJour { get; }
 
     [ObservableProperty] private PageViewModel _pageCourante;
