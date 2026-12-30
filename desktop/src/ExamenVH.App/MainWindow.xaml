@@ -12,6 +12,9 @@
         <local:NullToVisibilityConverter x:Key="Vis" />
         <local:NullToVisibilityConverter x:Key="VisInv" Inverse="True" />
         <DataTemplate DataType="{x:Type vm:AccueilViewModel}"><v:AccueilView /></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:AujourdHuiViewModel}"><v:AujourdHuiView /></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:EpreuvesEnDirectViewModel}"><v:EpreuvesEnDirectView /></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:PochettesExamenViewModel}"><v:PochettesExamenView /></DataTemplate>
         <DataTemplate DataType="{x:Type vm:EtablissementViewModel}"><v:EtablissementView /></DataTemplate>
         <DataTemplate DataType="{x:Type vm:SauvegardesViewModel}"><v:SauvegardesView /></DataTemplate>
         <DataTemplate DataType="{x:Type vm:VersionsViewModel}"><v:VersionsView /></DataTemplate>
@@ -99,7 +102,7 @@
                         </TextBlock>
                     </Button>
                     <ScrollViewer VerticalScrollBarVisibility="Auto">
-                        <ItemsControl ItemsSource="{Binding MenuGroups}" AutomationProperties.Name="Menu principal">
+                        <ItemsControl ItemsSource="{Binding MenuGroups}" AutomationProperties.Name="Menu">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>
                                     <Expander IsExpanded="True" Margin="0,2,0,5" Background="Transparent">
@@ -118,7 +121,7 @@
                                                             CommandParameter="{Binding Page}" IsEnabled="{Binding Disponible}"
                                                             HorizontalContentAlignment="Left" Padding="8,7" Margin="5,1,2,1"
                                                             Background="Transparent" BorderThickness="0" Cursor="Hand"
-                                                            ToolTip="{Binding Titre}">
+                                                            ToolTip="{Binding Titre}" AutomationProperties.Name="{Binding Titre}">
                                                         <StackPanel Orientation="Horizontal">
                                                             <TextBlock Text="{Binding Icone}" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets"
                                                                        FontSize="14" Width="25" VerticalAlignment="Center" />
