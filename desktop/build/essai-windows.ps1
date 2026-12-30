@@ -223,7 +223,7 @@ $menuList = Trouver $fenetre 'Menu'
 $noms = @('accueil','tableau-de-bord','guide','etablissement','sessions','eleves','enseignants','salles','amenagements','specialites','epreuves','repartition','surveillances','grilles','profs','oraux','moteur-oraux','ancien-oraux','convocations-eleves','convocations-enseignants','secretariat','publication','incidents','resultats','apparence','import','reprise','sauvegardes','en-ligne','versions','journal','mises-a-jour','aujourdhui','epreuves-direct','pochettes')
 $libellesMenu = @{
     'accueil'='Accueil'; 'tableau-de-bord'='Tableau de bord'; 'guide'='Guide pas à pas'
-    'etablissement'='Établissement & documents'; 'sessions'='Sessions d’examen'; 'eleves'='Élèves'
+    'etablissement'='Établissement & documents'; 'sessions'='Sessions d''examen'; 'eleves'='Élèves'
     'enseignants'='Enseignants'; 'salles'='Salles'; 'amenagements'='Aménagements'
     'specialites'='Spécialités de Terminale'; 'epreuves'='Épreuves et horaires'
     'repartition'='Répartition dans les salles'; 'surveillances'='Générer les surveillances'
