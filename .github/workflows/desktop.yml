@@ -45,6 +45,10 @@ jobs:
           -v ${{ steps.v.outputs.version }} -p ../artefacts/publish -e ExamenVH.exe
           -i src/ExamenVH.App/Assets/examenvh.ico -o ../artefacts/installeur
 
+      - name: Préparer le dossier des résultats de test
+        shell: pwsh
+        run: New-Item -ItemType Directory -Force -Path ../artefacts/essai | Out-Null
+
       - name: Essai réel - installation, écrans, sauvegardes
         shell: pwsh
         run: ./build/essai-windows.ps1 -Installeur ../artefacts/installeur/ExamenVH-win-Setup.exe -Sortie ../artefacts/essai
@@ -60,9 +64,9 @@ jobs:
 
       # Captures de l'essai aussi publiées sur la branche « captures-essai » (consultables sans télécharger d'artefact)
       - name: Captures sur la branche captures-essai
-        if: always() && github.event_name == 'push'
+        if: always() && github.event_name == 'push' && hashFiles('artefacts/essai/*.png') != ''
         shell: pwsh
-        working-directory: artefacts/essai
+        working-directory: ../artefacts/essai
         run: |
           git init -q
           git config user.name "essai-windows"
