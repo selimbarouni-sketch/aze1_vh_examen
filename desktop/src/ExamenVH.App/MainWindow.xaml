@@ -83,11 +83,22 @@
                 <TextBlock DockPanel.Dock="Bottom" Text="{Binding Version}" Margin="20,12" Foreground="{DynamicResource TexteDiscret}" />
                 <StackPanel Margin="8,12">
                     <Button Command="{Binding BasculerModeSimplifieCommand}" Padding="10,8" Margin="2,0,2,10"
-                            Background="{DynamicResource FondFenetre}" BorderBrush="{DynamicResource Acier}"
-                            Foreground="{DynamicResource Texte}" Cursor="Hand">
+                            Background="#F8FAFC" BorderBrush="#CBD5E1"
+                            Foreground="#334155" Cursor="Hand">
                         <TextBlock FontSize="12" FontWeight="SemiBold">
                             <Run Text="☷  " />
-                            <Run Text="Afficher le menu complet / simplifié" />
+                            <TextBlock>
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="Text" Value="Masquer Pilotage &amp; Préparation" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding ModeSimplifie}" Value="True">
+                                                <Setter Property="Text" Value="Afficher Pilotage &amp; Préparation" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
                         </TextBlock>
                     </Button>
                     <ScrollViewer VerticalScrollBarVisibility="Auto">
