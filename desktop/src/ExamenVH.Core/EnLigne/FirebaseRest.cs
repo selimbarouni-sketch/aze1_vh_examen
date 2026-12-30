@@ -13,8 +13,11 @@ namespace ExamenVH.Core.EnLigne;
 /// </summary>
 public sealed record ConfigEnLigne(string ApiKey, string ProjectId, string? AuthDomain = null, string? Emulateur = null)
 {
-    /// <summary>À remplir à la mise en service avec la configuration web du projet de l'établissement.</summary>
-    public static readonly ConfigEnLigne? ProjetEnLigne = null;
+    /// <summary>Configuration publique du même projet Firebase que l'application web EXAMCONTROL.</summary>
+    public static readonly ConfigEnLigne? ProjetEnLigne = new(
+        "AIzaSyAUOhdW-FWMxRvhA3FyCcCxMSRDdGwN6PI",
+        "examenvh-djerba",
+        "examenvh-djerba.firebaseapp.com");
 
     /// <summary>Lit le bloc « firebaseConfig » tel que la console Firebase l'affiche, ou du JSON.</summary>
     public static ConfigEnLigne Lire(string texte)
