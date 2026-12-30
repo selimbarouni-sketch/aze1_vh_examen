@@ -86,19 +86,16 @@
                             Background="#F8FAFC" BorderBrush="#CBD5E1"
                             Foreground="#334155" Cursor="Hand">
                         <TextBlock FontSize="12" FontWeight="SemiBold">
-                            <Run Text="☷  " />
-                            <TextBlock>
-                                <TextBlock.Style>
-                                    <Style TargetType="TextBlock">
-                                        <Setter Property="Text" Value="Masquer Pilotage &amp; Préparation" />
-                                        <Style.Triggers>
-                                            <DataTrigger Binding="{Binding ModeSimplifie}" Value="True">
-                                                <Setter Property="Text" Value="Afficher Pilotage &amp; Préparation" />
-                                            </DataTrigger>
-                                        </Style.Triggers>
-                                    </Style>
-                                </TextBlock.Style>
-                            </TextBlock>
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Text" Value="☷  Masquer Pilotage &amp; Préparation" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding ModeSimplifie}" Value="True">
+                                            <Setter Property="Text" Value="☷  Afficher Pilotage &amp; Préparation" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
                         </TextBlock>
                     </Button>
                     <ScrollViewer VerticalScrollBarVisibility="Auto">
@@ -137,7 +134,7 @@
                             </ItemsControl.ItemTemplate>
                         </ItemsControl>
                     </ScrollViewer>
-                </StackPanel>      </ListBox>
+                </StackPanel>
             </DockPanel>
         </Border>
 
