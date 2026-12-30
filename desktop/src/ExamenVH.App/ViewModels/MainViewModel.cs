@@ -7,6 +7,95 @@ namespace ExamenVH.App.ViewModels;
 public partial class MainViewModel : ObservableObject
 {
     public ObservableCollection<PageViewModel> Pages { get; }
+    public ObservableCollection<MenuGroupViewModel> MenuGroups { get; } = [];
+    [ObservableProperty] private bool _modeSimplifie;
+
+    [RelayCommand]
+    private void BasculerModeSimplifie() => ModeSimplifie = !ModeSimplifie;
+
+    [RelayCommand]
+    private void SelectionnerPage(PageViewModel? page)
+    {
+        if (page is not null) PageCourante = page;
+    }
+
+    partial void OnModeSimplifieChanged(bool value)
+    {
+        AppServices.Settings.Set("Interface.ModeSimplifie", value ? "true" : "false");
+        ConstruireMenus();
+    }
+
+    private T Page<T>() where T : PageViewModel => Pages.OfType<T>().First();
+
+    private void ConstruireMenus()
+    {
+        MenuGroups.Clear();
+        MenuEntry Item<T>(string titre, string? icone = null) where T : PageViewModel
+        {
+            var page = Pages.OfType<T>().FirstOrDefault();
+            return new MenuEntry(titre, icone ?? page?.Icone ?? "", page);
+        }
+        MenuEntry Indisponible(string titre, string icone) => new(titre, icone, null);
+
+        if (!ModeSimplifie)
+        {
+            MenuGroups.Add(new("Vue d’ensemble", "", [
+                Item<TableauDeBordViewModel>("Tableau de bord"),
+                Indisponible("Aujourd’hui", ""),
+                Indisponible("Vue des épreuves en direct", ""),
+                Item<EpreuvesViewModel>("Agenda des examens"),
+                Item<SessionsViewModel>("Sessions d’examen"),
+                Item<PublicationViewModel>("Contrôle & publication"),
+                Item<VersionsViewModel>("Versions"),
+                Item<JournalViewModel>("Journal")
+            ]));
+            MenuGroups.Add(new("Préparer", "", [
+                Item<EtablissementViewModel>("Établissement & documents"),
+                Item<EpreuvesViewModel>("Épreuves et horaires"),
+                Item<ImportViewModel>("Importer élèves & professeurs"),
+                Item<ElevesViewModel>("Élèves"),
+                Item<EnseignantsViewModel>("Enseignants"),
+                Item<SallesViewModel>("Salles"),
+                Item<AmenagementsViewModel>("Aménagements"),
+                Item<SpecialitesViewModel>("Spécialités de Terminale")
+            ]));
+            MenuGroups.Add(new("Organiser", "", [
+                Item<RepartitionViewModel>("Répartition dans les salles"),
+                Item<SurveillancesViewModel>("Générer les surveillances"),
+                Item<SurveillancesViewModel>("Vue par salle"),
+                Item<PlanningProfsViewModel>("Vue par enseignant"),
+                Item<OrauxViewModel>("Oraux : stage, EAF, DNB")
+            ]));
+        }
+        else
+        {
+            MenuGroups.Add(new("Suivi de session", "", [
+                Indisponible("Vue des épreuves en direct", "")
+            ]));
+        }
+
+        MenuGroups.Add(new("Documents", "", [
+            Item<ConvocationsElevesViewModel>("Convocations élèves"),
+            Item<ConvocationsEnseignantsViewModel>("Convocations surveillants & jurys"),
+            Indisponible("Pochettes d’examen", ""),
+            Item<SecretariatViewModel>("Documents du secrétariat")
+        ]));
+        MenuGroups.Add(new("Suivi & résultats", "", [
+            Item<IncidentsViewModel>("Absences & incidents"),
+            Item<ResultatsViewModel>("Import des notes"),
+            Item<ResultatsViewModel>("Analyse statistique"),
+            Item<ResultatsViewModel>("Relevés"),
+            Item<ResultatsViewModel>("Graphiques"),
+            Item<ResultatsViewModel>("Simulation DNB")
+        ]));
+        MenuGroups.Add(new("Aide & compte", "", [
+            Item<GuideViewModel>("Guide pas à pas"),
+            Item<ApparenceViewModel>("Apparence"),
+            Item<SauvegardesViewModel>("Sauvegardes"),
+            Item<SynchroEnLigneViewModel>("Synchronisation en ligne"),
+            Item<MisesAJourViewModel>("Mises à jour")
+        ]));
+    }
     public MisesAJourViewModel MisesAJour { get; }
 
     [ObservableProperty] private PageViewModel _pageCourante;
@@ -65,6 +154,8 @@ public partial class MainViewModel : ObservableObject
             MisesAJour,
         ];
         _pageCourante = accueil;
+        ModeSimplifie = AppServices.Settings.GetBool("Interface.ModeSimplifie", false);
+        ConstruireMenus();
         RafraichirEnTete();
         accueil.Refresh();
         AppServices.SauvegardeFaite += () => { if (PageCourante is AccueilViewModel or SauvegardesViewModel) PageCourante.Refresh(); };
@@ -129,4 +220,22 @@ public partial class MainViewModel : ObservableObject
 
     [RelayCommand]
     private void OuvrirEnLigne() => PageCourante = EnLigne;
+}
+
+
+/// <summary>Entrée de navigation alignée sur les rubriques de l'application web.</summary>
+public sealed class MenuEntry(string titre, string icone, PageViewModel? page)
+{
+    public string Titre { get; } = titre;
+    public string Icone { get; } = icone;
+    public PageViewModel? Page { get; } = page;
+    public bool Disponible => Page is not null;
+}
+
+/// <summary>Groupe repliable du menu principal.</summary>
+public sealed class MenuGroupViewModel(string titre, string icone, IEnumerable<MenuEntry> elements)
+{
+    public string Titre { get; } = titre;
+    public string Icone { get; } = icone;
+    public ObservableCollection<MenuEntry> Elements { get; } = new(elements);
 }
