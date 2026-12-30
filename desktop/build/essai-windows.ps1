@@ -236,7 +236,7 @@ $libellesMenu = @{
     'import'='Importer élèves & professeurs'; 'reprise'='Reprise / restauration de session'
     'sauvegardes'='Sauvegardes'; 'en-ligne'='Synchronisation en ligne'
     'versions'='Versions & journal'; 'journal'='Journal détaillé'; 'mises-a-jour'='Mises à jour'
-    'aujourdhui'='Aujourd''hui'; 'epreuves-direct'='Vue des épreuves en direct'
+    'aujourdhui'='Aujourd’hui'; 'epreuves-direct'='Vue des épreuves en direct'
     'pochettes'='Pochettes d''examen'
 }
 function Ecran($nom) {
