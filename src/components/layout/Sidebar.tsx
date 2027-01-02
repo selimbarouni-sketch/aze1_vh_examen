@@ -20,7 +20,7 @@ import {
   LayoutDashboard,
   Layers,
   ClipboardCheck,
-  History as HistoryIcon,
+  History as HistoryIcon,\n  Archive,
   AlertOctagon,
   BookOpen,
   UserCog,
@@ -149,7 +149,7 @@ export function Sidebar({ activeSection, setActiveSection, examType, year, logo,
         <MenuItem id="dashboard" label="Tableau de bord" icon={LayoutDashboard} />
         <MenuItem id="sessions" label="Sessions d'examen" icon={Layers} />
         <MenuItem id="publication" label="Contrôle & publication" icon={ClipboardCheck} />
-        <MenuItem id="historique" label="Versions & journal" icon={HistoryIcon} />
+        <MenuItem id="historique" label="Versions & journal" icon={HistoryIcon} />\n        <MenuItem id="archives-ia" label="Archives & IA" icon={Archive} />
 
         {isAdmin && (
           <>
