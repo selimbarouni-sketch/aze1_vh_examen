@@ -1,6 +1,8 @@
 name: Vérification Archives IA (Web + Windows)
 
 on:
+  push:
+    branches: [feat/archives-ia-centralises-windows]
   pull_request:
     branches: [main]
     paths:
